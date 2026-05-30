@@ -1,0 +1,116 @@
+# ember-rate .gitignore
+# started this like 3 times, finally just copying from the wildfire-index repo and editing
+# Nadia keeps committing her .env I swear to god
+
+# --- environment / secrets ---
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+config/secrets.yml
+# I put real creds in here once, never again (sorry Tomás)
+local_config.py
+creds.toml
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# --- node / frontend (the dashboard thing) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.next/
+out/
+.nuxt/
+# TODO: ask Priya if we still even need the nuxt stuff, I think we ripped that out in February
+
+# --- satellite imagery cache (DO NOT COMMIT THESE, they're like 40GB) ---
+data/raw/
+data/cache/
+data/tiles/
+*.tif
+*.geotiff
+*.shp
+*.shx
+*.dbf
+# shapefile aux garbage
+*.prj
+*.cpg
+*.qpj
+
+# --- model artifacts ---
+models/checkpoints/
+models/weights/
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.onnx
+# the Q3 risk model is 2.3GB lol
+# see JIRA-1182 for why we can't use git-lfs yet (short answer: Haruto hasn't approved the billing)
+
+# --- jupyter ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# pourquoi est-ce que .DS_Store revient toujours, j'en peux plus
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+
+# --- terraform (infra/) ---
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.backup
+infra/.terraform.lock.hcl
+# не трогай terraform state вручную, Бен сломал прод в апреле
+
+# --- misc junk I keep generating by accident ---
+scratch/
+tmp/
+temp/
+*.tmp
+*.bak
+output_test*
+test_output*
+export_*.csv
+risk_scores_local*
+# TODO: actually move the export pipeline to s3 properly (blocked since March 3, CR-0049)
